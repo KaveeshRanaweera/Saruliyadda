@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5.25rem;
   }
 
   body {
@@ -28,7 +28,7 @@
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
     background: #C3DBC9;
-    border-radius: 9999px;
+    border-radius: 3px;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
     background: #6DA480;
@@ -36,20 +36,20 @@
 }
 
 @layer components {
-  .section-eyebrow {
-    @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase border;
+  .eyebrow-label {
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] uppercase text-primary-700;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-primary-900 text-white rounded-full font-semibold hover:bg-primary-800 active:scale-[0.99] transition-all duration-200 shadow-soft hover:shadow-elevated text-sm sm:text-base cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-primary-900 text-white rounded-lg font-semibold hover:bg-primary-800 active:scale-[0.99] transition-all duration-200 shadow-soft hover:shadow-elevated text-sm sm:text-base cursor-pointer;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-white text-primary-900 border border-primary-200 rounded-full font-semibold hover:bg-primary-50 hover:border-primary-300 active:scale-[0.99] transition-all duration-200 shadow-sm text-sm sm:text-base cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-white text-primary-900 border border-stone-300 rounded-lg font-semibold hover:bg-stone-50 hover:border-primary-400 active:scale-[0.99] transition-all duration-200 text-sm sm:text-base cursor-pointer;
   }
 
   .btn-whatsapp {
-    @apply inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-[#1F9D55] hover:bg-[#198547] text-white rounded-full font-semibold active:scale-[0.99] transition-all duration-200 shadow-soft hover:shadow-elevated text-sm sm:text-base cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-[#1E8E4E] hover:bg-[#177740] text-white rounded-lg font-semibold active:scale-[0.99] transition-all duration-200 shadow-soft hover:shadow-elevated text-sm sm:text-base cursor-pointer;
   }
 }
 

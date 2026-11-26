@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Leaf,
   ShoppingBag,
   Stethoscope,
   ChevronLeft,
@@ -14,7 +13,10 @@ export default function HeroSection() {
   const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (isPaused) return undefined;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isPaused || prefersReducedMotion) return undefined;
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5500);
@@ -36,9 +38,8 @@ export default function HeroSection() {
       id="home"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative min-h-[88svh] lg:min-h-[92svh] flex items-center pt-20 pb-16 overflow-hidden bg-primary-950"
+      className="relative min-h-[86svh] lg:min-h-[90svh] flex items-center pt-20 pb-16 overflow-hidden bg-primary-950"
     >
-      {/* Background Photographic Slides */}
       {HERO_SLIDES.map((slide, index) => (
         <div
           key={slide.img}
@@ -56,15 +57,14 @@ export default function HeroSection() {
         </div>
       ))}
 
-      {/* Directional Forest Scrim for High Contrast + Vivid Produce */}
       <div className="absolute inset-0 bg-gradient-to-r from-primary-950 via-primary-950/85 to-primary-950/35" />
       <div className="absolute inset-0 bg-gradient-to-t from-primary-950/90 via-transparent to-primary-950/40" />
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10 py-10 md:py-16">
         <div className="max-w-2xl text-white">
-          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 mb-6">
-            <Leaf size={14} className="text-harvest-300" />
-            <span className="text-xs font-semibold tracking-wider uppercase text-primary-100">
+          <div className="inline-flex items-center gap-3 mb-5">
+            <span className="w-8 h-px bg-harvest-300" aria-hidden="true" />
+            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-harvest-200">
               {activeSlide.tag}
             </span>
           </div>
@@ -84,25 +84,24 @@ export default function HeroSection() {
           <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 mb-10">
             <a
               href="#products"
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-white text-primary-950 hover:bg-cream rounded-full font-semibold shadow-elevated transition-all duration-200 hover:-translate-y-0.5 text-sm sm:text-base"
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-white text-primary-950 hover:bg-cream rounded-lg font-semibold shadow-elevated transition-all duration-200 hover:-translate-y-0.5 text-sm sm:text-base"
             >
               <ShoppingBag size={18} />
               <span>Explore Product Catalog</span>
             </a>
             <a
               href="#clinic"
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/25 rounded-full font-semibold transition-all duration-200 text-sm sm:text-base"
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-primary-900/75 hover:bg-primary-900 backdrop-blur-md text-white border border-white/25 rounded-lg font-semibold transition-all duration-200 text-sm sm:text-base"
             >
               <Stethoscope size={18} className="text-harvest-300" />
               <span>Plant Care Guide</span>
             </a>
           </div>
 
-          {/* Subtle Credibility Footer inside Hero */}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-primary-200/90 pt-5 border-t border-white/15 max-w-lg">
             <span className="inline-flex items-center gap-1.5 font-medium">
               <BadgeCheck size={16} className="text-harvest-300" />
-              Authorized Dealer: Unipower &amp; CIC
+              Authorized Distributor: Unipower &amp; CIC
             </span>
             <span className="text-primary-300/70 hidden sm:inline">&bull;</span>
             <span>Kadawatha &amp; Kiribathgoda</span>
@@ -110,7 +109,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Bottom Slider Navigation */}
+      {/* Bottom Slider Controls */}
       <div className="absolute bottom-6 left-0 right-0 z-20">
         <div className="container mx-auto px-4 sm:px-6 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -137,7 +136,7 @@ export default function HeroSection() {
               type="button"
               onClick={handlePrev}
               aria-label="Previous slide"
-              className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors"
             >
               <ChevronLeft size={18} />
             </button>
@@ -145,7 +144,7 @@ export default function HeroSection() {
               type="button"
               onClick={handleNext}
               aria-label="Next slide"
-              className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors"
             >
               <ChevronRight size={18} />
             </button>

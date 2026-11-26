@@ -54,7 +54,7 @@ export default function Navbar() {
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
-    if (elements.length === 0) return;
+    if (elements.length === 0 || typeof IntersectionObserver === 'undefined') return undefined;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -74,8 +74,13 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : '';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && isOpen) setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, [isOpen]);
 
@@ -85,46 +90,44 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         isOpen
-          ? 'bg-cream border-b border-stone-200/80 py-3'
+          ? 'bg-cream border-b border-stone-200 py-3'
           : scrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-soft border-b border-stone-200/70 py-2.5'
-          : 'bg-cream/95 backdrop-blur-md border-b border-stone-200/60 py-3.5'
+          ? 'bg-white/95 backdrop-blur-md shadow-soft border-b border-stone-200/80 py-2.5'
+          : 'bg-cream/95 backdrop-blur-md border-b border-stone-200/70 py-3'
       }`}
     >
       <div className="container mx-auto px-4 sm:px-6 flex justify-between items-center gap-4">
-        {/* Brand Mark */}
         <a
           href="#home"
           onClick={() => setIsOpen(false)}
-          className="flex items-center gap-2.5 sm:gap-3 z-50 shrink-0 group"
+          className="flex items-center gap-3 z-50 shrink-0 group"
         >
           <img
             src={img('HomePageImages/Logo.png')}
             alt="Saruliyadda Logo"
-            className="h-9 sm:h-11 w-auto transition-transform duration-300 group-hover:scale-105"
+            className="h-9 sm:h-10 w-auto"
           />
           <div>
             <span className="block font-serif font-bold text-lg sm:text-xl text-primary-950 leading-none tracking-tight">
               Saruliyadda
             </span>
-            <span className="block text-[10px] sm:text-[11px] text-primary-600 font-semibold tracking-[0.16em] uppercase mt-1">
+            <span className="block text-[10px] text-primary-700 font-semibold tracking-[0.18em] uppercase mt-1">
               Garden Shop &bull; Est. 2003
             </span>
           </div>
         </a>
 
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Primary Navigation">
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href.slice(1);
             return (
               <a
                 key={link.name}
                 href={link.href}
-                className={`px-3 xl:px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors relative ${
                   isActive
-                    ? 'text-primary-950 bg-primary-100/80 font-semibold'
-                    : 'text-stone-600 hover:text-primary-900 hover:bg-primary-50/70'
+                    ? 'text-primary-950 font-semibold bg-primary-100/75'
+                    : 'text-stone-600 hover:text-primary-950 hover:bg-stone-100/80'
                 }`}
               >
                 {link.name}
@@ -133,15 +136,14 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Desktop Right Actions */}
         <div className="hidden lg:flex items-center gap-3 shrink-0">
           <div
-            className="hidden xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-50 border border-primary-100 text-xs font-medium text-primary-800"
+            className="hidden xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-xs font-medium text-stone-700"
             title={storeStatus.detail}
           >
             <span
               className={`w-2 h-2 rounded-full ${
-                storeStatus.open ? 'bg-emerald-500' : 'bg-amber-500'
+                storeStatus.open ? 'bg-emerald-600' : 'bg-amber-500'
               }`}
             />
             <span>{storeStatus.short}</span>
@@ -149,18 +151,17 @@ export default function Navbar() {
           <a
             href={whatsappUrl('Hello Saruliyadda! I would like to inquire about your garden products.')}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="btn-primary py-2 px-4 text-sm"
           >
             <Phone size={15} />
-            <span>WhatsApp Us</span>
+            <span>Inquire</span>
           </a>
         </div>
 
-        {/* Mobile Menu Button */}
         <button
           type="button"
-          className="lg:hidden text-primary-950 p-2 rounded-xl hover:bg-primary-50 transition-colors flex items-center justify-center w-11 h-11 z-50"
+          className="lg:hidden text-primary-950 p-2 rounded-lg hover:bg-stone-100 transition-colors flex items-center justify-center w-11 h-11 z-50"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isOpen}
@@ -187,14 +188,14 @@ export default function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       <div
-        className={`fixed inset-0 top-[65px] bg-cream z-40 flex flex-col justify-between p-6 transition-all duration-300 ease-out lg:hidden overflow-y-auto ${
+        className={`fixed inset-0 top-[61px] bg-cream z-40 flex flex-col justify-between p-6 transition-all duration-300 ease-out lg:hidden overflow-y-auto ${
           isOpen
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 -translate-y-4 pointer-events-none'
         }`}
       >
         <div className="space-y-5">
-          <div className="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-sm flex items-center justify-between gap-3">
+          <div className="bg-white rounded-xl p-4 border border-stone-200 flex items-center justify-between gap-3">
             <div>
               <p className="font-serif font-bold text-lg text-primary-950">
                 Ayubowan! {getGreeting()}
@@ -203,10 +204,10 @@ export default function Navbar() {
                 Kadawatha &amp; Kiribathgoda Garden Centers
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 bg-primary-50 border border-primary-100 px-2.5 py-1 rounded-full text-[11px] font-semibold text-primary-800 shrink-0">
+            <span className="inline-flex items-center gap-1.5 bg-primary-50 border border-primary-200 px-2.5 py-1 rounded-md text-[11px] font-semibold text-primary-800 shrink-0">
               <span
                 className={`w-2 h-2 rounded-full ${
-                  storeStatus.open ? 'bg-emerald-500' : 'bg-amber-500'
+                  storeStatus.open ? 'bg-emerald-600' : 'bg-amber-500'
                 }`}
               />
               {storeStatus.open ? 'Open Now' : 'Opens 7 AM'}
@@ -215,7 +216,7 @@ export default function Navbar() {
 
           <div className="space-y-1">
             <p className="text-[11px] font-semibold text-stone-400 uppercase tracking-widest px-2 mb-2">
-              Navigate
+              Navigation
             </p>
             {NAV_LINKS.map((link) => {
               const Icon = link.icon;
@@ -225,15 +226,15 @@ export default function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className={`flex items-center gap-3.5 py-3 px-3.5 rounded-xl text-base font-semibold transition-colors ${
+                  className={`flex items-center gap-3.5 py-3 px-3.5 rounded-lg text-base font-semibold transition-colors ${
                     isActive
                       ? 'bg-primary-900 text-white'
-                      : 'text-primary-950 hover:bg-primary-50'
+                      : 'text-primary-950 hover:bg-white'
                   }`}
                 >
                   <Icon
                     size={18}
-                    className={isActive ? 'text-harvest-300' : 'text-primary-600'}
+                    className={isActive ? 'text-harvest-300' : 'text-primary-700'}
                   />
                   <span>{link.name}</span>
                 </a>
@@ -245,16 +246,16 @@ export default function Navbar() {
         <div className="mt-6 pt-5 border-t border-stone-200 space-y-3">
           <div className="flex items-center justify-between text-xs text-stone-600 px-1">
             <span className="inline-flex items-center gap-1.5">
-              <Clock size={14} className="text-primary-600" /> Daily 7:00 AM – 6:00 PM
+              <Clock size={14} className="text-primary-700" /> Daily 7:00 AM – 6:00 PM
             </span>
-            <a href={`tel:${PRIMARY_PHONE.replace(/\s+/g, '')}`} className="font-semibold text-primary-800">
+            <a href={`tel:${PRIMARY_PHONE.replace(/\s+/g, '')}`} className="font-semibold text-primary-900">
               {PRIMARY_PHONE}
             </a>
           </div>
           <a
             href={whatsappUrl('Ayubowan! I would like to inquire about Saruliyadda products.')}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             onClick={() => setIsOpen(false)}
             className="btn-whatsapp w-full py-3.5 text-sm font-bold"
           >

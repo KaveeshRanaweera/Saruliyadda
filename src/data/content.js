@@ -127,33 +127,33 @@ export const PLANTING_SEASONS = [
 export const TRUSTED_PARTNERS = [
   {
     id: 'unipower',
-    name: 'Unipower (UPL)',
+    name: 'Unipower Quality',
     logo: img('HomePageImages/PartnerLogo7.png'),
     alt: 'Unipower — Power to Grow',
     summary:
-      'Authorized distributor of Unipower’s precision agricultural portfolio in Sri Lanka — including Osmocote controlled-release feeds, Grow More water-soluble NPKs, and Biofol foliar boosters.',
+      'Unipower brings world-class agricultural nutrition directly to Sri Lankan farmers — including Yara Mila and Osmocote fertilizers to give plants exact nutrients at every growth stage.',
     highlights: [
-      'Controlled-release Osmocote (5–6 months)',
-      'High-purity foliar & hydroponic nutrition',
-      'Consistent yields for nurseries & orchards',
+      'Global Norwegian Technology (Yara)',
+      'High-purity micro-nutrients',
+      'Proven yield performance',
     ],
     filterCategory: 'unipower',
-    ctaLabel: 'Browse Unipower & Yara Range',
+    ctaLabel: 'View Unipower Range',
   },
   {
     id: 'cic',
-    name: 'CIC Agriculture & Global Brands',
+    name: 'CIC Agriculture',
     logo: img('HomePageImages/PartnerLogo8.png'),
     alt: 'CIC Agriculture',
     summary:
-      'Partnering with Sri Lanka’s agricultural pioneer alongside global leaders like Yara, ICL Specialty Fertilizers, and GreenPro to supply climate-tested seeds, nutrients, and crop protection.',
+      'As a pioneer in Sri Lankan agriculture, CIC provides specialized seeds, crop protection, and fertilizers tailored specifically for Sri Lankan climate and soil conditions.',
     highlights: [
-      'Formulated for Sri Lankan tropical soils',
-      'Authentic Yara Mila & Yara Vita trace minerals',
-      'UV-stabilized GreenPro nets & mulching films',
+      'Tailored for Sri Lankan climate',
+      'Rigorous quality testing',
+      'Decades of local trust',
     ],
-    filterCategory: 'foliar',
-    ctaLabel: 'Browse Foliar & Crop Care',
+    filterCategory: 'all',
+    ctaLabel: 'Browse Available Products',
   },
 ];
 
@@ -186,21 +186,21 @@ export const TESTIMONIALS = [
 
 export const STORES = [
   {
-    name: 'Bandarawatta Flagship Store',
+    name: 'Bandarawatta Store',
     town: 'Kadawatha',
     address: '645-D, Kandy Road, Bandarawatta, Kadawatha',
     hours: 'Open Daily: 7:00 AM – 6:00 PM',
-    phone: '+94 777 676 958',
+    phones: ['+94 777 676 958', '+94 777 676 408'],
     mapUrl: 'https://maps.google.com/?q=Saruliyadda+Garden+Shop+Kadawatha',
-    note: 'Full compost bags, bulk orders & garden consultation',
+    note: 'Organic compost, fertilizers & gardening advice',
   },
   {
-    name: 'Makola Branch Store',
+    name: 'Makola Store',
     town: 'Kiribathgoda',
     address: '281/B, Makola Road, Kiribathgoda',
     hours: 'Open Daily: 7:00 AM – 6:00 PM',
-    phone: '+94 777 676 408',
+    phones: ['+94 777 676 958', '+94 777 676 408'],
     mapUrl: 'https://maps.google.com/?q=Saruliyadda+Garden+Shop+Kiribathgoda',
-    note: 'Fertilizers, orchid media, nets & home gardening supplies',
+    note: 'Organic compost, fertilizers & gardening advice',
   },
 ];

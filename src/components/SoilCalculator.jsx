@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Calculator, Sprout, Info, Phone, ShoppingBag } from 'lucide-react';
+import { Sprout, Info, Phone, ShoppingBag } from 'lucide-react';
 import { img, whatsappUrl } from '../utils/assets';
 
 const PLANT_PRESETS = [
@@ -57,6 +57,12 @@ function computeBagBreakdown(totalKg) {
   return { bags20, bags10, bags5 };
 }
 
+function clampInt(val, min, max, fallback) {
+  const num = Number(val);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.max(min, Math.min(max, Math.round(num)));
+}
+
 export default function SoilCalculator() {
   const [area, setArea] = useState(12);
   const [depth, setDepth] = useState(8);
@@ -96,42 +102,42 @@ export default function SoilCalculator() {
   return (
     <section id="calculator" className="py-16 md:py-24 bg-primary-950 text-white relative overflow-hidden">
       <div
-        className="absolute inset-0 opacity-[0.06] bg-cover bg-center"
+        className="absolute inset-0 opacity-[0.05] bg-cover bg-center"
         style={{ backgroundImage: `url('${img('Images/Compost10KG.jpg')}')` }}
       />
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="max-w-6xl mx-auto">
-          {/* Header */}
-          <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
-            <div className="section-eyebrow bg-white/10 text-harvest-300 border-white/15 mb-4">
-              <Calculator size={14} />
-              <span>Soil Volume Estimator</span>
+          <div className="max-w-2xl mb-10">
+            <div className="inline-flex items-center gap-3 mb-3">
+              <span className="w-6 h-px bg-harvest-300" aria-hidden="true" />
+              <span className="text-xs font-semibold tracking-[0.18em] uppercase text-harvest-300">
+                Soil Volume Estimator
+              </span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold mb-3 leading-tight">
-              Interactive Compost Calculator
+              Compost Quantity Calculator
             </h2>
             <p className="text-primary-200/90 text-sm sm:text-base leading-relaxed">
-              Estimate the exact weight and optimal bag combination of Saruliyadda Organic Compost for your garden bed or orchard.
+              Estimate the recommended weight and pack combination of Saruliyadda Organic Compost for your planting bed.
             </p>
           </div>
 
-          <div className="bg-white/[0.07] backdrop-blur-xl border border-white/15 rounded-3xl p-5 sm:p-8 lg:p-10 shadow-2xl">
+          <div className="bg-white/[0.06] backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-8 lg:p-10">
             <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-              {/* Controls */}
               <div className="lg:col-span-5 space-y-5 flex flex-col justify-between">
                 <div>
                   <label
                     htmlFor="calc-plant"
                     className="block text-xs font-semibold text-primary-200 mb-2 uppercase tracking-wider"
                   >
-                    What Are You Growing?
+                    Crop or Garden Type
                   </label>
                   <select
                     id="calc-plant"
                     value={plantType}
                     onChange={(e) => setPlantType(e.target.value)}
-                    className="w-full bg-primary-900/90 rounded-xl px-4 py-3 border border-white/20 focus:border-harvest-300 outline-none text-white font-medium text-sm transition-colors cursor-pointer"
+                    className="w-full bg-primary-900 rounded-lg px-4 py-3 border border-white/20 focus:border-harvest-300 outline-none text-white font-medium text-sm cursor-pointer"
                   >
                     {PLANT_PRESETS.map((p) => (
                       <option key={p.id} value={p.id} className="bg-primary-900 text-white">
@@ -152,7 +158,7 @@ export default function SoilCalculator() {
                     id="calc-soil"
                     value={soilType}
                     onChange={(e) => setSoilType(e.target.value)}
-                    className="w-full bg-primary-900/90 rounded-xl px-4 py-3 border border-white/20 focus:border-harvest-300 outline-none text-white font-medium text-sm transition-colors cursor-pointer"
+                    className="w-full bg-primary-900 rounded-lg px-4 py-3 border border-white/20 focus:border-harvest-300 outline-none text-white font-medium text-sm cursor-pointer"
                   >
                     {SOIL_TYPES.map((s) => (
                       <option key={s.id} value={s.id} className="bg-primary-900 text-white">
@@ -170,14 +176,14 @@ export default function SoilCalculator() {
                     >
                       Bed Area (m&sup2;)
                     </label>
-                    <div className="flex items-center bg-primary-900/90 rounded-xl px-3.5 py-2.5 border border-white/20 focus-within:border-harvest-300">
+                    <div className="flex items-center bg-primary-900 rounded-lg px-3.5 py-2.5 border border-white/20 focus-within:border-harvest-300">
                       <input
                         id="calc-area"
                         type="number"
                         min="1"
                         max="10000"
                         value={area}
-                        onChange={(e) => setArea(Math.max(1, Number(e.target.value) || 1))}
+                        onChange={(e) => setArea(clampInt(e.target.value, 1, 10000, 1))}
                         className="bg-transparent w-full outline-none font-bold text-lg text-white"
                       />
                       <span className="text-primary-300 text-xs font-semibold ml-1">m&sup2;</span>
@@ -191,14 +197,14 @@ export default function SoilCalculator() {
                     >
                       Layer Depth (cm)
                     </label>
-                    <div className="flex items-center bg-primary-900/90 rounded-xl px-3.5 py-2.5 border border-white/20 focus-within:border-harvest-300">
+                    <div className="flex items-center bg-primary-900 rounded-lg px-3.5 py-2.5 border border-white/20 focus-within:border-harvest-300">
                       <input
                         id="calc-depth"
                         type="number"
                         min="1"
                         max="40"
                         value={depth}
-                        onChange={(e) => setDepth(Math.max(1, Math.min(40, Number(e.target.value) || 1)))}
+                        onChange={(e) => setDepth(clampInt(e.target.value, 1, 40, 1))}
                         className="bg-transparent w-full outline-none font-bold text-lg text-white"
                       />
                       <span className="text-primary-300 text-xs font-semibold ml-1">cm</span>
@@ -206,19 +212,18 @@ export default function SoilCalculator() {
                   </div>
                 </div>
 
-                {/* Live Bed Profile Visualizer */}
-                <div className="bg-primary-900/70 border border-white/10 rounded-2xl p-4">
+                <div className="bg-primary-900/70 border border-white/10 rounded-xl p-4">
                   <div className="flex items-center justify-between text-[11px] font-semibold text-primary-200 uppercase tracking-wider mb-3">
                     <span className="inline-flex items-center gap-1.5">
                       <Sprout size={14} className="text-harvest-300" />
-                      Soil Cross-Section
+                      Soil Layer Profile
                     </span>
                     <span className="font-mono text-primary-300">
                       {area} m&sup2; &times; {depth} cm
                     </span>
                   </div>
 
-                  <div className="rounded-xl overflow-hidden border border-white/15 bg-[#2A1B12]">
+                  <div className="rounded-lg overflow-hidden border border-white/15 bg-[#2A1B12]">
                     <div className="bg-primary-950/70 px-3 py-2 flex justify-around items-end border-b border-emerald-500/20">
                       {[0, 1, 2, 3, 4].map((i) => (
                         <Sprout
@@ -236,7 +241,7 @@ export default function SoilCalculator() {
                         SARULIYADDA COMPOST ({depth} cm)
                       </span>
                     </div>
-                    <div className="bg-[#29190E] px-3 py-2 flex items-center justify-between">
+                    <div className="bg-[#29190E] px-3 py-2">
                       <span className="text-[10px] font-mono font-semibold text-amber-200/70 uppercase">
                         BASE: {soilType} SOIL
                       </span>
@@ -245,14 +250,13 @@ export default function SoilCalculator() {
                 </div>
               </div>
 
-              {/* Output & Recommended Order */}
-              <div className="lg:col-span-7 bg-white text-primary-950 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-elevated">
+              <div className="lg:col-span-7 bg-white text-primary-950 rounded-xl p-6 sm:p-8 flex flex-col justify-between shadow-elevated">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-bold uppercase tracking-widest text-stone-400">
-                      Recommended Quantity
+                    <span className="text-xs font-bold uppercase tracking-widest text-stone-500">
+                      Estimated Requirement
                     </span>
-                    <span className="text-xs font-semibold text-primary-700 bg-primary-50 px-3 py-1 rounded-full border border-primary-100">
+                    <span className="text-xs font-semibold text-primary-800 bg-primary-50 px-3 py-1 rounded-md border border-primary-200">
                       {activePlant.label}
                     </span>
                   </div>
@@ -261,17 +265,16 @@ export default function SoilCalculator() {
                     <span className="font-serif text-5xl sm:text-6xl font-bold text-primary-950 tracking-tight">
                       {estimatedKg}
                     </span>
-                    <span className="text-xl sm:text-2xl font-bold text-primary-600">KG</span>
+                    <span className="text-xl sm:text-2xl font-bold text-primary-700">KG</span>
                   </div>
 
-                  {/* Smart Pack Breakdown */}
-                  <div className="bg-cream rounded-2xl p-4 border border-stone-200/80 my-5">
+                  <div className="bg-cream rounded-xl p-4 border border-stone-200 my-5">
                     <span className="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-2.5">
-                      Optimal Pack Combination
+                      Suggested Bag Breakdown
                     </span>
                     <div className="flex flex-wrap gap-2.5">
                       {bagPlan.bags20 > 0 && (
-                        <div className="bg-white border border-primary-200 rounded-xl px-4 py-2.5 shadow-sm">
+                        <div className="bg-white border border-stone-200 rounded-lg px-4 py-2.5">
                           <span className="block text-lg font-bold text-primary-950">
                             {bagPlan.bags20} &times; 20 KG
                           </span>
@@ -279,7 +282,7 @@ export default function SoilCalculator() {
                         </div>
                       )}
                       {bagPlan.bags10 > 0 && (
-                        <div className="bg-white border border-primary-200 rounded-xl px-4 py-2.5 shadow-sm">
+                        <div className="bg-white border border-stone-200 rounded-lg px-4 py-2.5">
                           <span className="block text-lg font-bold text-primary-950">
                             {bagPlan.bags10} &times; 10 KG
                           </span>
@@ -287,7 +290,7 @@ export default function SoilCalculator() {
                         </div>
                       )}
                       {bagPlan.bags5 > 0 && (
-                        <div className="bg-white border border-primary-200 rounded-xl px-4 py-2.5 shadow-sm">
+                        <div className="bg-white border border-stone-200 rounded-lg px-4 py-2.5">
                           <span className="block text-lg font-bold text-primary-950">
                             {bagPlan.bags5} &times; 5 KG
                           </span>
@@ -297,12 +300,11 @@ export default function SoilCalculator() {
                     </div>
                   </div>
 
-                  {/* Agronomic Advice */}
-                  <div className="bg-primary-50/80 rounded-2xl p-4 border border-primary-100 mb-6">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-primary-800 mb-1.5 flex items-center gap-1.5">
-                      <Info size={14} className="text-primary-600" />
-                      Agronomic Tip for {activeSoil.label}
-                    </h4>
+                  <div className="bg-primary-50 rounded-xl p-4 border border-primary-100 mb-6">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-primary-800 mb-1.5 flex items-center gap-1.5">
+                      <Info size={14} className="text-primary-700" />
+                      Soil Note: {activeSoil.label}
+                    </h3>
                     <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
                       {activeSoil.advice}
                     </p>
@@ -312,18 +314,18 @@ export default function SoilCalculator() {
                 <div className="flex flex-col sm:flex-row gap-3">
                   <a
                     href={whatsappUrl(
-                      `Ayubowan! Based on the Saruliyadda Soil Calculator for ${area} m² (${activePlant.label}, ${activeSoil.label}), I need ~${estimatedKg} KG of organic compost (${bagSummaryText}). Please let me know availability and delivery options.`
+                      `Ayubowan! Based on the Saruliyadda Soil Calculator for ${area} m² (${activePlant.label}, ${activeSoil.label}), I need approximately ${estimatedKg} KG of organic compost (${bagSummaryText}). Please let me know availability.`
                     )}
                     target="_blank"
-                    rel="noreferrer"
-                    className="btn-whatsapp flex-1 py-3.5 text-sm font-bold"
+                    rel="noopener noreferrer"
+                    className="btn-whatsapp flex-1 py-3 text-sm font-semibold"
                   >
                     <Phone size={16} />
-                    <span>Order Estimate via WhatsApp</span>
+                    <span>Inquire About This Estimate</span>
                   </a>
                   <a
                     href="#products"
-                    className="btn-secondary flex-1 py-3.5 text-sm font-semibold"
+                    className="btn-secondary flex-1 py-3 text-sm font-semibold"
                   >
                     <ShoppingBag size={16} />
                     <span>View Compost Bags</span>
