@@ -2,10 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .text-shadow {
-    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
   }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer utilities {
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -20,44 +27,36 @@
     background: transparent;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #95d5b2;
-    border-radius: 3px;
+    background: #C3DBC9;
+    border-radius: 9999px;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #74c69d;
+    background: #6DA480;
   }
 }
 
 @layer components {
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-primary-800 text-white rounded-full font-semibold hover:bg-primary-700 transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 text-sm sm:text-base;
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase border;
   }
-  .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 border-2 border-primary-700 text-primary-800 rounded-full font-semibold hover:bg-primary-800 hover:text-white transition-all text-sm sm:text-base;
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-primary-900 text-white rounded-full font-semibold hover:bg-primary-800 active:scale-[0.99] transition-all duration-200 shadow-soft hover:shadow-elevated text-sm sm:text-base cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-white text-primary-900 border border-primary-200 rounded-full font-semibold hover:bg-primary-50 hover:border-primary-300 active:scale-[0.99] transition-all duration-200 shadow-sm text-sm sm:text-base cursor-pointer;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-[#1F9D55] hover:bg-[#198547] text-white rounded-full font-semibold active:scale-[0.99] transition-all duration-200 shadow-soft hover:shadow-elevated text-sm sm:text-base cursor-pointer;
   }
 }
 
 @media (max-width: 640px) {
-  html {
-    font-size: 14px;
-  }
-
-  input, textarea, select {
+  input,
+  textarea,
+  select {
     font-size: 16px;
   }
-}
-
-/* Floating Leaves Animation */
-@keyframes fall {
-  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
-  10% { opacity: 0.5; }
-  90% { opacity: 0.5; }
-  100% { transform: translate(150px, 110vh) rotate(360deg); opacity: 0; }
-}
-
-.leaf {
-  position: absolute;
-  top: -10%;
-  animation: fall linear infinite;
-  opacity: 0;
 }
