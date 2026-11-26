@@ -17,9 +17,9 @@ export default function SignatureCompost({ onSelectProduct }) {
 
   return (
     <section className="py-16 md:py-24 bg-sand/70 border-b border-stone-200/80 relative">
-      <div className="container mx-auto px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Asymmetric Editorial Header */}
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 items-end mb-12">
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-end mb-10 sm:mb-12">
           <div className="lg:col-span-7">
             <div className="eyebrow-label mb-3">
               <span className="w-6 h-px bg-primary-600" aria-hidden="true" />
@@ -49,7 +49,7 @@ export default function SignatureCompost({ onSelectProduct }) {
         </div>
 
         {/* 3 Pack Sizes */}
-        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto items-stretch">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           {SIGNATURE_COMPOST_PACKS.map((pack) => (
             <div
               key={pack.id}
@@ -123,7 +123,7 @@ export default function SignatureCompost({ onSelectProduct }) {
           ))}
         </div>
 
-        <div className="max-w-6xl mx-auto mt-8 flex justify-end">
+        <div className="mt-8 flex justify-start sm:justify-end">
           <a
             href="#calculator"
             className="inline-flex items-center gap-2 text-sm font-semibold text-primary-900 hover:text-primary-700 transition-colors"

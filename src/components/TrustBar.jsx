@@ -66,7 +66,7 @@ export default function TrustBar() {
       ref={sectionRef}
       className="bg-primary-900 border-t border-white/10 py-6 md:py-8 relative z-10"
     >
-      <div className="container mx-auto px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 lg:divide-x lg:divide-white/10 text-white">
           {pillars.map(({ icon: Icon, title, subtitle }) => (
             <div key={title} className="flex items-center gap-3.5 lg:px-6 first:lg:pl-0 last:lg:pr-0">

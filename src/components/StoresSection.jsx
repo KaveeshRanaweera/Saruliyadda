@@ -5,8 +5,8 @@ import { STORES } from '../data/content';
 export default function StoresSection() {
   return (
     <section id="stores" className="py-16 md:py-24 bg-cream border-t border-stone-200 relative">
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="max-w-4xl mx-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div>
           <div className="text-center max-w-2xl mx-auto mb-12">
             <div className="eyebrow-label justify-center mb-3">
               <span className="w-6 h-px bg-primary-600" aria-hidden="true" />

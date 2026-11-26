@@ -106,8 +106,8 @@ export default function SoilCalculator() {
         style={{ backgroundImage: `url('${img('Images/Compost10KG.jpg')}')` }}
       />
 
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div>
           <div className="max-w-2xl mb-10">
             <div className="inline-flex items-center gap-3 mb-3">
               <span className="w-6 h-px bg-harvest-300" aria-hidden="true" />

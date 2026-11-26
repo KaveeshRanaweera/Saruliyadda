@@ -29,21 +29,21 @@ export default function ProductModal({ product, onClose }) {
       aria-labelledby="product-modal-title"
     >
       <div
-        className="bg-white rounded-2xl max-w-4xl w-full flex flex-col md:flex-row overflow-hidden shadow-2xl animate-modal-in my-auto relative max-h-[92vh] md:max-h-none"
+        className="bg-white rounded-2xl max-w-4xl w-full flex flex-col md:flex-row overflow-y-auto md:overflow-hidden shadow-2xl animate-modal-in my-auto relative max-h-[90svh] md:max-h-[85vh]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close product details"
-          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-lg bg-white hover:bg-stone-100 text-stone-600 hover:text-primary-950 border border-stone-200 flex items-center justify-center transition-colors"
+          className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 w-9 h-9 rounded-lg bg-white hover:bg-stone-100 text-stone-600 hover:text-primary-950 border border-stone-200 flex items-center justify-center transition-colors"
         >
           <X size={18} />
         </button>
 
-        <div className="w-full md:w-[46%] bg-cream p-6 sm:p-10 flex items-center justify-center relative shrink-0 border-b md:border-b-0 md:border-r border-stone-200">
+        <div className="w-full md:w-[46%] bg-cream p-5 sm:p-8 md:p-10 flex items-center justify-center relative shrink-0 border-b md:border-b-0 md:border-r border-stone-200">
           {product.badge && (
-            <span className="absolute top-4 left-4 bg-white px-2.5 py-1 rounded-md text-xs font-semibold text-primary-900 border border-stone-200">
+            <span className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 bg-white px-2.5 py-1 rounded-md text-xs font-semibold text-primary-900 border border-stone-200">
               {product.badge}
             </span>
           )}
@@ -54,13 +54,13 @@ export default function ProductModal({ product, onClose }) {
               e.currentTarget.onerror = null;
               e.currentTarget.src = img('HomePageImages/Logo.png');
             }}
-            className={`w-full max-w-[200px] md:max-w-[280px] h-auto max-h-[210px] md:max-h-[360px] object-contain drop-shadow-md ${
+            className={`w-full max-w-[160px] sm:max-w-[210px] md:max-w-[280px] h-auto max-h-[160px] sm:max-h-[210px] md:max-h-[360px] object-contain drop-shadow-md ${
               product.imageClass || ''
             }`}
           />
         </div>
 
-        <div className="w-full md:w-[54%] p-6 sm:p-8 md:p-10 flex flex-col justify-between overflow-y-auto">
+        <div className="w-full md:w-[54%] p-5 sm:p-8 md:p-10 flex flex-col justify-between md:overflow-y-auto">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-3 pr-10">
               <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold uppercase tracking-wider bg-primary-50 text-primary-800 border border-primary-200">

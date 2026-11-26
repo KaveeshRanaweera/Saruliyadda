@@ -50,8 +50,8 @@ export default function ProductCatalog({
 
   return (
     <section id="products" className="py-16 md:py-24 bg-cream relative">
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div>
           {/* Header + Search Bar Row */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
             <div>
@@ -150,7 +150,7 @@ export default function ProductCatalog({
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
                 {visibleProducts.map((product) => (
                   <button
                     key={product.id}

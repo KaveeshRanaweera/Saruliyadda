@@ -12,9 +12,9 @@ const STORY_HIGHLIGHTS = [
 export default function AboutSection() {
   return (
     <section id="about" className="py-16 md:py-24 bg-white border-t border-stone-200 relative overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center max-w-6xl mx-auto">
-          <div className="lg:col-span-6 relative order-2 lg:order-1">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6 relative order-2 lg:order-1 sm:pb-8 lg:pb-8">
             <div className="relative rounded-xl overflow-hidden shadow-elevated border border-stone-200">
               <img
                 src={img('HomePageImages/fruit 7.jpg')}

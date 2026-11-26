@@ -96,35 +96,35 @@ export default function Navbar() {
           : 'bg-cream/95 backdrop-blur-md border-b border-stone-200/70 py-3'
       }`}
     >
-      <div className="container mx-auto px-4 sm:px-6 flex justify-between items-center gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-3 sm:gap-4">
         <a
           href="#home"
           onClick={() => setIsOpen(false)}
-          className="flex items-center gap-3 z-50 shrink-0 group"
+          className="flex items-center gap-2.5 sm:gap-3 z-50 shrink-0 min-w-0 group"
         >
           <img
             src={img('HomePageImages/Logo.png')}
             alt="Saruliyadda Logo"
-            className="h-9 sm:h-10 w-auto"
+            className="h-8 sm:h-10 w-auto shrink-0"
           />
-          <div>
-            <span className="block font-serif font-bold text-lg sm:text-xl text-primary-950 leading-none tracking-tight">
+          <div className="min-w-0">
+            <span className="block font-serif font-bold text-base sm:text-xl text-primary-950 leading-none tracking-tight truncate">
               Saruliyadda
             </span>
-            <span className="block text-[10px] text-primary-700 font-semibold tracking-[0.18em] uppercase mt-1">
-              Garden Shop &bull; Est. 2003
+            <span className="block text-[10px] text-primary-700 font-semibold tracking-[0.14em] sm:tracking-[0.18em] uppercase mt-1 truncate">
+              Garden Shop<span className="hidden sm:inline"> &bull; Est. 2003</span>
             </span>
           </div>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Primary Navigation">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href.slice(1);
             return (
               <a
                 key={link.name}
                 href={link.href}
-                className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors relative ${
+                className={`px-2.5 xl:px-3.5 py-2 rounded-lg text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
                     ? 'text-primary-950 font-semibold bg-primary-100/75'
                     : 'text-stone-600 hover:text-primary-950 hover:bg-stone-100/80'
@@ -188,7 +188,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       <div
-        className={`fixed inset-0 top-[61px] bg-cream z-40 flex flex-col justify-between p-6 transition-all duration-300 ease-out lg:hidden overflow-y-auto ${
+        className={`fixed inset-0 bg-cream z-40 flex flex-col justify-between pt-20 pb-6 px-4 sm:px-6 transition-all duration-300 ease-out lg:hidden overflow-y-auto ${
           isOpen
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 -translate-y-4 pointer-events-none'

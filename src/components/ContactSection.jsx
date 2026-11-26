@@ -91,8 +91,8 @@ export default function ContactSection() {
         style={{ backgroundImage: `url('${img('HomePageImages/fruit 2.jpg')}')` }}
       />
 
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-5">
             <div className="inline-flex items-center gap-3 mb-4">
               <span className="w-6 h-px bg-harvest-300" aria-hidden="true" />

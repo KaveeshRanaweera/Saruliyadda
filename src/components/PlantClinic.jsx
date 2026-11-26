@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import {
   Search,
   ChevronRight,
@@ -14,6 +14,14 @@ import { img, whatsappUrl } from '../utils/assets';
 export default function PlantClinic({ onSelectProduct }) {
   const [selectedIssue, setSelectedIssue] = useState(CLINIC_ISSUES[0]);
   const [searchQuery, setSearchQuery] = useState('');
+  const detailPanelRef = useRef(null);
+
+  const handleSelectIssue = (issue) => {
+    setSelectedIssue(issue);
+    if (typeof window !== 'undefined' && window.innerWidth < 1024 && detailPanelRef.current) {
+      detailPanelRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  };
 
   const filteredIssues = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -35,8 +43,8 @@ export default function PlantClinic({ onSelectProduct }) {
 
   return (
     <section id="clinic" className="py-16 md:py-24 bg-white border-y border-stone-200 relative">
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="max-w-xl">
               <div className="eyebrow-label mb-3">
@@ -85,7 +93,7 @@ export default function PlantClinic({ onSelectProduct }) {
           </div>
 
           <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-            <div className="lg:col-span-5 space-y-2.5">
+            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 content-start">
               {filteredIssues.length > 0 ? (
                 filteredIssues.map((issue) => {
                   const isSelected = selectedIssue?.id === issue.id;
@@ -93,7 +101,7 @@ export default function PlantClinic({ onSelectProduct }) {
                     <button
                       key={issue.id}
                       type="button"
-                      onClick={() => setSelectedIssue(issue)}
+                      onClick={() => handleSelectIssue(issue)}
                       className={`w-full text-left p-4 rounded-xl border transition-all duration-200 flex items-center justify-between gap-3 group ${
                         isSelected
                           ? 'bg-primary-900 border-primary-900 text-white shadow-soft'
@@ -142,7 +150,7 @@ export default function PlantClinic({ onSelectProduct }) {
               )}
             </div>
 
-            <div className="lg:col-span-7 bg-cream rounded-xl p-6 sm:p-8 border border-stone-200 flex flex-col justify-between">
+            <div ref={detailPanelRef} className="lg:col-span-7 bg-cream rounded-xl p-5 sm:p-8 border border-stone-200 flex flex-col justify-between">
               {selectedIssue ? (
                 <div key={selectedIssue.id} className="animate-fade-in space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">

@@ -38,7 +38,7 @@ export default function HeroSection() {
       id="home"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative min-h-[86svh] lg:min-h-[90svh] flex items-center pt-20 pb-16 overflow-hidden bg-primary-950"
+      className="relative min-h-[82svh] sm:min-h-[86svh] lg:min-h-[88svh] xl:max-h-[920px] flex items-center pt-20 pb-16 overflow-hidden bg-primary-950"
     >
       {HERO_SLIDES.map((slide, index) => (
         <div
@@ -60,16 +60,16 @@ export default function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-r from-primary-950 via-primary-950/85 to-primary-950/35" />
       <div className="absolute inset-0 bg-gradient-to-t from-primary-950/90 via-transparent to-primary-950/40" />
 
-      <div className="container mx-auto px-4 sm:px-6 relative z-10 py-10 md:py-16">
-        <div className="max-w-2xl text-white">
-          <div className="inline-flex items-center gap-3 mb-5">
-            <span className="w-8 h-px bg-harvest-300" aria-hidden="true" />
-            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-harvest-200">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 relative z-10 py-8 sm:py-12 md:py-16">
+        <div className="max-w-2xl xl:max-w-3xl text-white">
+          <div className="inline-flex items-center gap-3 mb-4 sm:mb-5">
+            <span className="w-6 sm:w-8 h-px bg-harvest-300" aria-hidden="true" />
+            <span className="text-[11px] sm:text-xs font-semibold tracking-[0.18em] sm:tracking-[0.2em] uppercase text-harvest-200">
               {activeSlide.tag}
             </span>
           </div>
 
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] font-bold mb-5 leading-[1.08] tracking-tight">
+          <h1 className="font-serif text-[2rem] sm:text-5xl md:text-6xl xl:text-[4.25rem] font-bold mb-4 sm:mb-5 leading-[1.08] tracking-tight">
             {activeSlide.headlineTop}
             <br />
             <span className="italic font-medium text-harvest-300">
@@ -77,30 +77,30 @@ export default function HeroSection() {
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg md:text-xl text-primary-100/90 mb-8 max-w-xl leading-relaxed">
+          <p className="text-sm sm:text-lg md:text-xl text-primary-100/90 mb-7 sm:mb-8 max-w-xl leading-relaxed">
             {activeSlide.sub}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 mb-10">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-8 sm:mb-10">
             <a
               href="#products"
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-white text-primary-950 hover:bg-cream rounded-lg font-semibold shadow-elevated transition-all duration-200 hover:-translate-y-0.5 text-sm sm:text-base"
+              className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 bg-white text-primary-950 hover:bg-cream rounded-lg font-semibold shadow-elevated transition-all duration-200 hover:-translate-y-0.5 text-sm sm:text-base"
             >
               <ShoppingBag size={18} />
               <span>Explore Product Catalog</span>
             </a>
             <a
               href="#clinic"
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-primary-900/75 hover:bg-primary-900 backdrop-blur-md text-white border border-white/25 rounded-lg font-semibold transition-all duration-200 text-sm sm:text-base"
+              className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 bg-primary-900/75 hover:bg-primary-900 backdrop-blur-md text-white border border-white/25 rounded-lg font-semibold transition-all duration-200 text-sm sm:text-base"
             >
               <Stethoscope size={18} className="text-harvest-300" />
               <span>Plant Care Guide</span>
             </a>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-primary-200/90 pt-5 border-t border-white/15 max-w-lg">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-primary-200/90 pt-4 sm:pt-5 border-t border-white/15 max-w-lg">
             <span className="inline-flex items-center gap-1.5 font-medium">
-              <BadgeCheck size={16} className="text-harvest-300" />
+              <BadgeCheck size={16} className="text-harvest-300 shrink-0" />
               Authorized Distributor: Unipower &amp; CIC
             </span>
             <span className="text-primary-300/70 hidden sm:inline">&bull;</span>
@@ -110,9 +110,9 @@ export default function HeroSection() {
       </div>
 
       {/* Bottom Slider Controls */}
-      <div className="absolute bottom-6 left-0 right-0 z-20">
-        <div className="container mx-auto px-4 sm:px-6 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
+      <div className="absolute bottom-5 sm:bottom-6 left-0 right-0 z-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+          <div className="flex items-center gap-2">
             <span className="text-xs font-mono text-primary-200/80 mr-1">
               0{current + 1} / 0{HERO_SLIDES.length}
             </span>
@@ -123,15 +123,15 @@ export default function HeroSection() {
                 onClick={() => setCurrent(idx)}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
                   current === idx
-                    ? 'bg-harvest-300 w-8'
-                    : 'bg-white/35 hover:bg-white/65 w-2.5'
+                    ? 'bg-harvest-300 w-7 sm:w-8'
+                    : 'bg-white/35 hover:bg-white/65 w-2 sm:w-2.5'
                 }`}
                 aria-label={`View slide ${idx + 1}: ${slide.tag}`}
               />
             ))}
           </div>
 
-          <div className="hidden sm:flex items-center gap-2">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handlePrev}
